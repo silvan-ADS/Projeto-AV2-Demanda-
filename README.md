@@ -130,21 +130,3 @@ A documentação dos relacionamentos e das regras de negócio está em [`docs/mo
 A arquitetura e os fluxos implementados estão em [`docs/arquitetura-solucao.md`](docs/arquitetura-solucao.md).
 
 As instruções da API estão em [`backend/README.md`](backend/README.md).
-
-## Checkpoint 1
-
-Esta entrega contempla:
-
-- Repositório com o código-fonte da aplicação.
-- Interface inicial baseada no protótipo do Figma.
-- Modelagem lógica do banco de dados.
-- Script DDL de criação e inserção de dados iniciais.
-- Documentação técnica em português.
-- Protótipo navegável com a jornada Login → Dashboard → Importação → Análise → Previsão → Resultado → Planejamento.
-- Backend inicial em Python + FastAPI, alinhado às tecnologias previstas para a AV2.
-
-> O repositório remoto da entrega está em [GitHub](https://github.com/silvan-ADS/Projeto-pr-tico-AV2---Desafios-do-banco-de-oportunidades-implementa-o-). A inclusão dos demais integrantes deve ser feita pelo proprietário nas configurações de acesso da equipe.
-
-## Limite desta entrega
-
-O Checkpoint 1 entrega o protótipo navegável, a modelagem lógica e o DDL inicial. A aplicação usa dados demonstrativos em memória para que o fluxo possa ser apresentado sem configurar um servidor. A API, a persistência real e o cálculo automatizado da previsão ficam planejados para o Checkpoint 2.
