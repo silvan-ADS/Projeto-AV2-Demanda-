@@ -16,19 +16,19 @@ Interface React + TypeScript
    `-- Formulários locais (Checkpoint 1)
            |
            v
-      API Python + FastAPI
+      API Node.js + Express
              |
              v
-      PostgreSQL (DDL preparado)
+      PostgreSQL (schema operacional da API)
 ```
 
 ## Camadas
 
 - **Apresentação:** componentes React em `src/App.tsx`.
-- **API:** endpoints iniciais em Python + FastAPI em `backend/main.py`.
+- **API:** endpoints em Node.js, Express e TypeScript em `backend/src/`.
 - **Estilos:** `src/App.css` e `src/index.css`, com comportamento responsivo.
 - **Dados de demonstração:** estado local do React, usado para validar navegação, geração de previsão e registro de venda.
-- **Persistência preparada:** tabelas, chaves estrangeiras, restrições e índices em `database/schema.sql`.
+- **Persistência:** schema operacional da API em `backend/sql/schema.sql`; o DDL conceitual existente em `database/schema.sql` foi preservado.
 - **Documentação:** regras e relacionamentos em `docs/modelagem-logica.md`.
 
 ## Fluxos implementados nesta etapa
@@ -42,6 +42,6 @@ Interface React + TypeScript
 7. Em **Apoio ao planejamento**, consulta recomendações de compras, produção, equipe e ações comerciais.
 8. Em **Dados de vendas**, registra novas vendas e atualiza o histórico da sessão.
 
-## Próxima integração
+## Estado da integração
 
-O backend inicial já expõe os endpoints do fluxo, mas ainda usa memória durante a demonstração. No Checkpoint 2, ele deverá persistir os formulários nas tabelas `vendas` e `previsoes`, consultar o PostgreSQL e substituir a estimativa demonstrativa por um modelo de previsão validado.
+A API persiste importações, vendas e previsões no PostgreSQL. O Vite já encaminha `/api` para a API durante o desenvolvimento, mas a interface continua usando dados demonstrativos locais até que as telas sejam conectadas aos endpoints.

@@ -3,7 +3,9 @@
 Aplicação web desenvolvida em React, TypeScript e Vite para acompanhar vendas e estimar a demanda dos próximos dias.
 
 Integrantes: Silvan Guilherme de Barros Souza - 01864557
+
 Gleyson Tauan Araujo da Silva - 01849450
+
 Cauã Heitor Firmino Dias - 01851858
 
 ## 👥 Equipe e Divisão de Responsabilidades
@@ -32,10 +34,10 @@ Cauã Heitor Firmino Dias - 01851858
 - React 19
 - TypeScript
 - Vite
-- Python
-- FastAPI
+- Node.js
+- Express
 - PostgreSQL (DDL inicial)
-- Bibliotecas Python para análise de dados e aprendizado de máquina
+- PostgreSQL com Docker Compose para execução local
 - CSS
 
 ## Como executar o projeto
@@ -89,22 +91,22 @@ npm run preview
 npm run lint
 ```
 
-### Executar a API Python
+### Executar a API
 
-Em outro terminal, na raiz do projeto:
+Em outro terminal, na raiz do projeto, suba o banco e prepare o backend:
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r backend/requirements.txt
-uvicorn backend.main:app --reload --port 8000
+```powershell
+docker compose -f backend/docker-compose.yml up -d
+Copy-Item backend\.env.example backend\.env
+npm ci --prefix backend
+npm run backend:migrate
+npm run backend:seed
+npm run backend:dev
 ```
 
-A documentação interativa da API ficará disponível em:
+A API fica disponível em `http://localhost:3001`; verifique `http://localhost:3001/api/health`. O seed é opcional. Consulte os endpoints em [backend/README.md](backend/README.md).
 
-```text
-http://localhost:8000/docs
-```
+O Vite encaminha `/api` para o backend durante o desenvolvimento. A interface ainda usa dados demonstrativos locais e não consome as rotas da API.
 
 ## Estrutura principal
 
@@ -116,8 +118,9 @@ src/
   main.tsx      # Ponto de entrada do React
 
 backend/
-  main.py       # API FastAPI para vendas, importação e previsão
-  requirements.txt  # Dependências Python do backend
+  src/          # API Express: vendas, importação, dashboard e previsão
+  sql/          # Schema operacional usado pela API
+  docker-compose.yml
 
 database/
   schema.sql    # Tabelas, relacionamentos, índices e dados iniciais
@@ -142,3 +145,21 @@ A documentação dos relacionamentos e das regras de negócio está em [`docs/mo
 A arquitetura e os fluxos implementados estão em [`docs/arquitetura-solucao.md`](docs/arquitetura-solucao.md).
 
 As instruções da API estão em [`backend/README.md`](backend/README.md).
+
+## Checkpoint 1
+
+Esta entrega contempla:
+
+- Repositório com o código-fonte da aplicação.
+- Interface inicial baseada no protótipo do Figma.
+- Modelagem lógica do banco de dados.
+- Script DDL de criação e inserção de dados iniciais.
+- Documentação técnica em português.
+- Protótipo navegável com a jornada Login → Dashboard → Importação → Análise → Previsão → Resultado → Planejamento.
+- API em Node.js + Express + TypeScript com persistência PostgreSQL.
+
+> O repositório remoto da entrega está em [GitHub](https://github.com/silvan-ADS/Projeto-pr-tico-AV2---Desafios-do-banco-de-oportunidades-implementa-o-). A inclusão dos demais integrantes deve ser feita pelo proprietário nas configurações de acesso da equipe.
+
+## Estado da interface
+
+O protótipo React continua usando dados demonstrativos em memória. A API e o banco já podem ser iniciados separadamente; conectar as telas do protótipo às rotas da API é uma etapa posterior.
