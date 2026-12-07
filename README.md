@@ -2,6 +2,18 @@
 
 Aplicação web desenvolvida em React, TypeScript e Vite para acompanhar vendas e estimar a demanda dos próximos dias.
 
+Integrantes: Silvan Guilherme de Barros Souza - 01864557
+Gleyson Tauan Araujo da Silva - 01849450
+Cauã Heitor Firmino Dias - 01851858
+
+## 👥 Equipe e Divisão de Responsabilidades
+
+**Projeto:** Demanda + | **Turma:** 4ADSMB
+
+* **Silvan Guilherme de Barros Souza (01864557) — Back-end, Regras de Negócio e Integração:** Responsável pela arquitetura da API REST em Node.js + TypeScript, implementação do fluxo de leitura e mapeamento automático de colunas de planilhas (`importParser.ts` e `columnMapper.ts`), lógica de previsão de demanda (`forecast.ts`) e integração geral do repositório.
+* **Gleyson Tauan Araujo Da Silva (01849450) — Front-end e Experiência do Usuário (UI/UX):** Responsável pela interface web em React + TypeScript + Vite (`src/App.tsx` e `src/App.css`), criação da tela de envio de arquivos, exibição dos gráficos e indicadores do painel e consumo dos endpoints da API.
+* **Cauã Heitor Firmino Dias (01851858) — Banco de Dados, Infraestrutura e Documentação/Testes:** Responsável pela modelagem lógica e script relacional (`schema.sql`), scripts de migração e carga de dados (`migrate.ts` e `seed.ts`), containerização com Docker (`docker-compose.yml`), testes funcionais com planilhas reais (`uploads/`) e documentação técnica do projeto (`docs/`).
+
 ## Funcionalidades
 
 - Login demonstrativo para iniciar a jornada do usuário.
